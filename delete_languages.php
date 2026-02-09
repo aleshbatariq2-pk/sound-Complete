@@ -1,0 +1,1 @@
+<?php session_start(); if(!isset($_SESSION["logged_in"]) || $_SESSION["role"]!="Administrator"){header("location:login.php");exit;} include("dbconnection.php"); $id=$_GET["id"]; if(mysqli_query($connection,"DELETE FROM languages WHERE language_id=$id")){ echo "<script>alert('Deleted!');window.location.href='read_languages.php'</script>"; } ?>
